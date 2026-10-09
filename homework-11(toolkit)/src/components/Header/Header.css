@@ -1,0 +1,28 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #1f1f1f;
+  color: #fff;
+}
+.header__title {
+  font-size: 22px;
+  font-weight: 700;
+}
+.header__menu {
+  display: flex;
+  gap: 8px;
+}
+.menu__item {
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  background: grey;
+}
+
+.menu__item-active {
+  background: #f5c518;
+  color: #1f1f1f;
+}
