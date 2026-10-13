@@ -1,0 +1,28 @@
+.add-product {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  max-width: 720px;
+}
+.add-product label {
+  font-weight: 700;
+}
+.add-product input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font: inherit;
+}
+.form-actions button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #f5c518;
+  color: #1f1f1f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
