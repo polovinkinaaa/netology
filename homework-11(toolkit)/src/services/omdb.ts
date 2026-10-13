@@ -1,4 +1,4 @@
-import { SearchMovie } from "../src/types/movie";
+import type { SearchMovie } from "../types/movie.ts";
 
 const API_KEY = "64405bd2";
 

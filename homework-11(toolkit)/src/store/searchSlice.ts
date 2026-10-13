@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import type { SearchState } from "../src/types/movie";
-import { searchMovies } from "../services/omdb";
+import type { SearchState } from "../types/movie.ts";
+import { searchMovies } from "../services/omdb.ts";
 
 const initialState: SearchState = {
   query: "",

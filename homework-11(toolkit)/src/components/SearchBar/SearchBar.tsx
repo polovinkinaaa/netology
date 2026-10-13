@@ -1,7 +1,7 @@
 import { type SubmitEvent, useState } from "react";
 import { useDispatch } from "react-redux";
-import type { AppDispatch } from "../../../store/store.ts";
-import { fetchSearch } from "../../../store/searchSlice.ts";
+import type { AppDispatch } from "../../store/store.ts";
+import { fetchSearch } from "../../store/searchSlice.ts";
 import "./SearchBar.css";
 const SearchBar = () => {
   const dispatch = useDispatch<AppDispatch>();
