@@ -1,4 +1,4 @@
-import "./NotFoundPage.css"
+import "./NotFoundPage.css";
 const NotFoundPage = () => {
   return (
     <div className="not-found-page">
