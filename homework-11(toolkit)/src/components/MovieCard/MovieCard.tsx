@@ -1,7 +1,24 @@
 import "./MovieCard.css";
 import type { SearchMovie } from "../../types/movie.ts";
+import {
+  addFavourite,
+  removeFavourite,
+  selectIsFavourite,
+} from "../../store/favouriteSlice.ts";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "../../store/store.ts";
 const MovieCard = ({ movie }: { movie: SearchMovie }) => {
-  const isFavorite = false;
+  const isFavorite = useSelector((state: RootState) =>
+    selectIsFavourite(state, movie.imdbID),
+  );
+  const dispatch = useDispatch();
+  const handleFavoriteClick = () => {
+    if (isFavorite) {
+      dispatch(removeFavourite(movie.imdbID));
+    } else {
+      dispatch(addFavourite(movie));
+    }
+  };
   return (
     <div className="movie-card">
       <img
@@ -24,6 +41,7 @@ const MovieCard = ({ movie }: { movie: SearchMovie }) => {
           }
           type="button"
           aria-label="В избранное"
+          onClick={handleFavoriteClick}
         >
           {isFavorite ? "❤︎" : "♡"}
         </button>

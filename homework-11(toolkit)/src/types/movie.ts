@@ -12,3 +12,7 @@ export type SearchState = {
   status: "idle" | "loading" | "succeeded" | "failed";
   error: string | null;
 };
+
+export type FavouriteState = {
+  movies: SearchMovie[];
+};
