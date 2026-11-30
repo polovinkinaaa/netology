@@ -7,6 +7,7 @@ import {
 } from "../../store/favouriteSlice.ts";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../../store/store.ts";
+import { Link } from "react-router-dom";
 const MovieCard = ({ movie }: { movie: SearchMovie }) => {
   const isFavorite = useSelector((state: RootState) =>
     selectIsFavourite(state, movie.imdbID),
@@ -28,7 +29,9 @@ const MovieCard = ({ movie }: { movie: SearchMovie }) => {
       />
       <div className="movie-card__info">
         <div className="movie-card__text">
-          <h2 className="movie-card__title">{movie.Title}</h2>
+          <Link className="movie-card__link" to={`/movie/${movie.imdbID}`}>
+            <h2 className="movie-card__title">{movie.Title}</h2>
+          </Link>
           <p className="movie-card__meta">
             {movie.Year}, {movie.Type}
           </p>
