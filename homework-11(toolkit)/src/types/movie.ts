@@ -16,3 +16,17 @@ export type SearchState = {
 export type FavouriteState = {
   movies: SearchMovie[];
 };
+
+export type Movie = SearchMovie & {
+  Genre: string;
+  Runtime: string;
+  Director: string;
+  Actors: string;
+  imdbRating: string;
+};
+
+export type MovieState = {
+  movie: Movie | null;
+  status: "idle" | "loading" | "succeeded" | "failed";
+  error: string | null;
+};
