@@ -4,6 +4,7 @@ import type { AppDispatch, RootState } from "../../store/store.ts";
 import { fetchMovie } from "../../store/movieSlice.ts";
 import { useEffect } from "react";
 import Loader from "../../components/Loader/Loader.tsx";
+import "./MoviePage.css";
 
 const MoviePage = () => {
   const { id } = useParams();
@@ -21,8 +22,32 @@ const MoviePage = () => {
   return (
     <div className="movie-page">
       {status === "loading" && <Loader />}
-      {status === "failed" && <p>{error}</p>}
-      {status === "succeeded" && movie && <h1>{movie.Title}</h1>}
+      {status === "failed" && <p className="movie-page__error">{error}</p>}
+      {status === "succeeded" && movie && (
+        <div className="movie-page__content">
+          <img
+            className="movie-page__poster"
+            src={movie.Poster}
+            alt={movie.Title}
+          />
+          <div className="movie-page__info">
+            <h1 className="movie-page__title">{movie.Title}</h1>
+            <p className="movie-page__rating">IMDb: {movie.imdbRating}</p>
+            <dl className="movie-page__details">
+              <dt className="movie-page__label">Год выпуска</dt>
+              <dd className="movie-page__value">{movie.Year}</dd>
+              <dt className="movie-page__label">Жанр</dt>
+              <dd className="movie-page__value">{movie.Genre}</dd>
+              <dt className="movie-page__label">Продолжительность</dt>
+              <dd className="movie-page__value">{movie.Runtime}</dd>
+              <dt className="movie-page__label">Режиссер</dt>
+              <dd className="movie-page__value">{movie.Director}</dd>
+              <dt className="movie-page__label">Актеры</dt>
+              <dd className="movie-page__value">{movie.Actors}</dd>
+            </dl>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

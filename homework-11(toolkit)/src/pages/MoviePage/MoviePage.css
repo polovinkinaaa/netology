@@ -1,0 +1,70 @@
+.movie-page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 72px);
+  padding: 24px;
+}
+.movie-page__error {
+  margin: auto;
+  font-size: 20px;
+}
+.movie-page__content {
+  display: grid;
+  grid-template-columns: minmax(200px, 320px) 1fr;
+  gap: 32px;
+  align-items: start;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.movie-page__poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #e0e0e0;
+}
+.movie-page__info {
+  min-width: 0;
+}
+.movie-page__title {
+  margin: 0 0 16px;
+  font-size: 32px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.movie-page__rating {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #f5c518;
+  color: #1f1f1f;
+  font-weight: 700;
+}
+.movie-page__details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 24px;
+  margin: 0;
+  line-height: 1.4;
+}
+.movie-page__label {
+  color: #666;
+}
+.movie-page__value {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .movie-page__content {
+    grid-template-columns: 1fr;
+  }
+  .movie-page__poster {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
