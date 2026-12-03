@@ -1,0 +1,8 @@
+.banner {
+  margin: auto;
+}
+.banner__text {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+}

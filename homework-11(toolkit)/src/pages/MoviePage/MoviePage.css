@@ -4,10 +4,6 @@
   min-height: calc(100vh - 72px);
   padding: 24px;
 }
-.movie-page__error {
-  margin: auto;
-  font-size: 20px;
-}
 .movie-page__content {
   display: grid;
   grid-template-columns: minmax(200px, 320px) 1fr;

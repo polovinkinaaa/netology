@@ -5,6 +5,7 @@ import { fetchMovie } from "../../store/movieSlice.ts";
 import { useEffect } from "react";
 import Loader from "../../components/Loader/Loader.tsx";
 import "./MoviePage.css";
+import Banner from "../../components/Banner/Banner.tsx";
 
 const MoviePage = () => {
   const { id } = useParams();
@@ -22,7 +23,7 @@ const MoviePage = () => {
   return (
     <div className="movie-page">
       {status === "loading" && <Loader />}
-      {status === "failed" && <p className="movie-page__error">{error}</p>}
+      {status === "failed" && <Banner message={error} />}
       {status === "succeeded" && movie && (
         <div className="movie-page__content">
           <img
