@@ -38,7 +38,7 @@ export async function searchMovie(id: string): Promise<Movie> {
   }
   const data = (await response.json()) as MovieResponse;
   if (data.Response === "False") {
-    throw new Error(data.Error ?? "Ошибка запроса");
+    throw new Error(data.Error);
   }
   return data;
 }

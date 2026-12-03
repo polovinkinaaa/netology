@@ -1,11 +1,12 @@
 import { type SubmitEvent, useState } from "react";
-import { useDispatch } from "react-redux";
-import type { AppDispatch } from "../../store/store.ts";
+import { useDispatch, useSelector } from "react-redux";
+import type { AppDispatch, RootState } from "../../store/store.ts";
 import { fetchSearch } from "../../store/searchSlice.ts";
 import "./SearchBar.css";
 const SearchBar = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const [title, setTitle] = useState("");
+  const query = useSelector((state: RootState) => state.search.query);
+  const [title, setTitle] = useState(query);
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     dispatch(fetchSearch(title));

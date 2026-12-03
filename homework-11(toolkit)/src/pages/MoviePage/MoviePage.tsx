@@ -24,7 +24,7 @@ const MoviePage = () => {
     <div className="movie-page">
       {status === "loading" && <Loader />}
       {status === "failed" && <Banner message={error} />}
-      {status === "succeeded" && movie && (
+      {status === "succeeded" && movie && movie.imdbID === id && (
         <div className="movie-page__content">
           <img
             className="movie-page__poster"

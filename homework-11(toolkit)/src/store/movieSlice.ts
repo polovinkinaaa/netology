@@ -25,7 +25,7 @@ const movieSlice = createSlice({
       .addCase(fetchMovie.rejected, (state, action) => {
         state.status = "failed";
         state.movie = null;
-        state.error = action.error.message ?? "������ �������";
+        state.error = action.error.message ?? "Ошибка запроса";
       })
       .addCase(fetchMovie.fulfilled, (state, action) => {
         state.status = "succeeded";
